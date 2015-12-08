@@ -15,7 +15,7 @@ The output is a file with corrections of the long reads.
 
 de Bruijn graph
 ===============
-To build a de Bruijn graph from sequencing reads, one can use [brownie](https://bioinformatics.intec.ugent.be/brownie), or any other suitable tool. Errors in the de Bruijn graph have to be corrected and linear paths concatenated. Correction can be achieved either by using corrected second generation data to build the graph or by directly correcting the graph, or preferably a combination of the two. For read correction of the second generation data one can use [brownie](https://bioinformatics.intec.ugent.be/brownie) or [Karect](http://aminallam.github.io/karect/). This read correction should be performed with a small k-mer size, after which a larger k-mer size can be used
+To build a de Bruijn graph from sequencing reads, one can use [brownie](http://bioinformatics.intec.ugent.be/brownie), or any other suitable tool. Errors in the de Bruijn graph have to be corrected and linear paths concatenated. Correction can be achieved either by using corrected second generation data to build the graph or by directly correcting the graph, or preferably a combination of the two. For read correction of the second generation data one can use [brownie](http://bioinformatics.intec.ugent.be/brownie) or [Karect](http://aminallam.github.io/karect/). This read correction should be performed with a small k-mer size, after which a larger k-mer size can be used
 
 brownie will concatenate linear nodes and can output the graph in the desired graph format.  
 To build a graph with brownie from a fastq file short_reads.fastq containing short reads:  
