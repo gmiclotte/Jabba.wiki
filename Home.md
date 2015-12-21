@@ -28,7 +28,7 @@ In both cases the graph file DBGraph.fasta will be produced.
 
 Installation
 ============
-At the moment Jabba is available for Linux.
+At the moment Jabba is available for Linux. It requires CMake 2.6 and GCC 4.7.
 Jabba can be compiled as follows:
 >mkdir -p build  
 >cd build  
