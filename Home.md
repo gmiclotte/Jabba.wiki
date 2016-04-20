@@ -1,4 +1,4 @@
-# # Jabba: Hybrid Error Correction for Long Sequencing Reads
+##Jabba: Hybrid Error Correction for Long Sequencing Reads
 =====
 
 Jabba is a hybrid error correction tool to correct third generation (PacBio / ONT) sequencing data, using second generation (Illumina) data.
