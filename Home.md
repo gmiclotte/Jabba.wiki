@@ -40,7 +40,7 @@ Jabba can be compiled as follows:
 
 Usage
 =====
->Jabba [options] [file_options] file1 [[file_options] file2]...  
+>jabba [options] [file_options] file1 [[file_options] file2]...  
 [options]  
   -h	--help		display help page  
   -i	--info		display information page  
@@ -50,13 +50,20 @@ Usage
   -e	--essak		sparseness factor of the essa [default = 1]  
   -t	--threads	number of threads [default = available cores]  
   -p	--passes	maximal number of passes per read [default = 2]  
-  -s	--short		short output mode  
+  -m	--outputmode	short (do not extend the reads) or long (maximally extend reads) [default = short]  
  [file_options file_name]  
   -o	--output	output directory [default = Jabba_output]  
-  -q	--fastq		fastq input files  
-  -a	--fasta		fasta input files  
+  -fastq			fastq input files  
+  -fasta		fasta input files  
   -g	--graph		graph input file [default = DBGraph.fasta]  
 
 examples:  
->./Jabba --dbgk 31 --graph DBGraph.txt --short -fastq reads.fastq  
->./Jabba -o Jabba -l 20 -k 31 -p 2 -e 1 -g DBGraph.txt -s -q reads1.fastq reads2.fastq -a reads3.fasta  
+>./jabba --dbgk 31 --graph DBGraph.txt -fastq reads.fastq  
+>./jabba -o Jabba -l 20 -k 31 -p 2 -e 1 -g DBGraph.fasta -fastq reads1.fastq reads2.fastq -fasta reads3.fasta  
+
+Example
+=======
+Given an Illumina dataset short_reads.fastq and a PacBio dataset long_reads.fastq, the following pipeline can be used:
+>./karect -correct -matchtype=hamming -celltype=haploid -inputfile=short_reads.fastq  
+>./brownie graphCorrection -p brownie_data -k 75 -fastq karect_short_reads.fastq  
+>./jabba -o Jabba_output -k 75 -g DBGraph.fasta  
