@@ -73,7 +73,7 @@ First we download and compile the software:
 >git clone https://github.com/jfostier/brownie.git  
 >cd brownie  
 >mkdir build  
->mkdir bin
+>mkdir bin  
 >cd build  
 >cmake -DMAXKMERLENGTH=75 ..  
 >make brownie  
