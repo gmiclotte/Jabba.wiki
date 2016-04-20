@@ -19,12 +19,12 @@ To build a de Bruijn graph from sequencing reads, one can use [brownie](http://b
 
 brownie will concatenate linear nodes and can output the graph in the desired graph format.  
 To build a graph with brownie from a fastq file short_reads.fastq containing short reads:  
->./brownie graphCorrection -p brownie_data -k 75 -fastq short_reads.fastq  
+>./brownie graphCorrection -p brownie_data -k 75 short_reads.fastq  
 
 To build a graph with brownie from a fasta file genome.fasta containing a reference genome (in this case the graph is not corrected):  
->./brownie graphConstruction -p brownie_data -k 75 -fasta genome.fasta  
+>./brownie graphConstruction -p brownie_data -k 75 genome.fasta  
 
-In both cases the graph file DBGraph.fasta will be produced.
+In both cases the graph file brownie_data/DBGraph.fasta will be created.
 
 Installation
 ============
