@@ -1,4 +1,4 @@
-Jabba: Hybrid Error Correction for Long Sequencing Reads
+# # Jabba: Hybrid Error Correction for Long Sequencing Reads
 =====
 
 Jabba is a hybrid error correction tool to correct third generation (PacBio / ONT) sequencing data, using second generation (Illumina) data.
@@ -63,7 +63,25 @@ examples:
 
 Example
 =======
-Given an Illumina dataset short_reads.fastq and a PacBio dataset long_reads.fastq, the following pipeline can be used:
->./karect -correct -matchtype=hamming -celltype=haploid -inputfile=short_reads.fastq  
->./brownie graphCorrection -p brownie_data -k 75 -fastq karect_short_reads.fastq  
->./jabba -o Jabba_output -k 75 -g DBGraph.fasta  
+Given an Illumina dataset short_reads.fastq and a PacBio dataset long_reads.fastq, the following pipeline can be used:  
+First we download and compile the software:  
+>git clone https://github.com/aminallam/karect.git  
+>cd karect  
+>make  
+>cd ..  
+>git clone https://github.com/jfostier/brownie.git  
+>cd brownie  
+>mkdir build  
+>cd build  
+>cmake -DMAXKMERLENGTH=75 ..  
+>make brownie  
+>cp src/brownie ../bin/brownie  
+>cd ../..  
+>git clone https://github.com/gmiclotte/Jabba.git  
+>cd Jabba  
+>./compile.sh  
+>cd ..  
+Now we are ready to run the tools:  
+>./karect/karect -correct -matchtype=hamming -celltype=haploid -inputfile=short_reads.fastq  
+>./brownie/bin/brownie graphCorrection -p brownie_data -k 75 -fastq karect_short_reads.fastq  
+>./jabba/bin/jabba -o Jabba_output -k 75 -g DBGraph.fasta  
