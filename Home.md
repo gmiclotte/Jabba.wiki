@@ -38,6 +38,8 @@ Jabba can be compiled as follows:
 >mkdir -p bin  
 >cp -b ./build/src/Jabba ./bin/Jabba  
 
+This code is also available in the compile.sh script in the main Jabba directory.
+
 Usage
 =====
 >jabba [options] [file_options] file1 [[file_options] file2]...  
