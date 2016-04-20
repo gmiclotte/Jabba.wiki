@@ -87,4 +87,4 @@ Now we are ready to run the tools:
 
 >./karect/karect -correct -matchtype=hamming -celltype=haploid -inputfile=short_reads.fastq  
 >./brownie/bin/brownie graphCorrection -p brownie_data -k 75 -fastq karect_short_reads.fastq  
->./jabba/bin/jabba -o Jabba_output -k 75 -g DBGraph.fasta  
+>./jabba/bin/jabba -o Jabba_output -k 75 -g DBGraph.fasta -fastq long_reads.fastq  
